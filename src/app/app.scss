@@ -1,0 +1,19 @@
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+// Custom PrimeNG overrides
+::ng-deep {
+  .p-inputnumber-input {
+    width: 100% !important;
+  }
+
+  .p-select {
+    width: 100% !important;
+  }
+}

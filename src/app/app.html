@@ -1,0 +1,480 @@
+<div class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+  <div class="bg-white rounded-lg shadow-lg w-full max-w-4xl p-6">
+    <!-- Header with Upload Data Button -->
+    <div class="text-center mb-6">
+      <h1 class="text-2xl font-bold text-gray-800 mb-4">Health ML Data Form</h1>
+    </div>
+
+    <!-- Form -->
+    <form (ngSubmit)="onSubmitForm()" #healthForm="ngForm">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+        <!-- Age -->
+        <div class="field">
+          <label
+            for="age"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            Age
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Patient's age in years (0-120)"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-inputnumber
+            id="age"
+            [(ngModel)]="formData.Age"
+            name="age"
+            mode="decimal"
+            [showButtons]="true"
+            [min]="0"
+            [max]="120"
+            class="w-full"
+            required
+          >
+          </p-inputnumber>
+        </div>
+
+        <!-- Gender -->
+        <div class="field">
+          <label
+            for="gender"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            Gender
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Biological sex of the patient (Male/Female)"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-select
+            id="gender"
+            [(ngModel)]="formData.Gender"
+            name="gender"
+            [options]="genderOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select Gender"
+            class="w-full"
+            required
+          >
+          </p-select>
+        </div>
+
+        <!-- Glucose -->
+        <div class="field">
+          <label
+            for="glucose"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            Glucose
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Blood glucose level in mg/dL (typical range: 70-140 mg/dL)"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-inputnumber
+            id="glucose"
+            [(ngModel)]="formData.Glucose"
+            name="glucose"
+            mode="decimal"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            class="w-full"
+            required
+          >
+          </p-inputnumber>
+        </div>
+
+        <!-- Blood Pressure -->
+        <div class="field">
+          <label
+            for="bloodPressure"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            Blood Pressure
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Systolic blood pressure in mmHg (normal: 90-140 mmHg)"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-inputnumber
+            id="bloodPressure"
+            [(ngModel)]="formData.Blood_Pressure"
+            name="bloodPressure"
+            mode="decimal"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            class="w-full"
+            required
+          >
+          </p-inputnumber>
+        </div>
+
+        <!-- BMI -->
+        <div class="field">
+          <label
+            for="bmi"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            BMI
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Body Mass Index (weight/height²). Normal: 18.5-24.9 kg/m²"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-inputnumber
+            id="bmi"
+            [(ngModel)]="formData.BMI"
+            name="bmi"
+            mode="decimal"
+            [minFractionDigits]="1"
+            [maxFractionDigits]="1"
+            class="w-full"
+            required
+          >
+          </p-inputnumber>
+        </div>
+
+        <!-- Oxygen Saturation -->
+        <div class="field">
+          <label
+            for="oxygenSat"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            Oxygen Saturation
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Blood oxygen saturation percentage (normal: 95-100%)"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-inputnumber
+            id="oxygenSat"
+            [(ngModel)]="formData.Oxygen_Saturation"
+            name="oxygenSat"
+            mode="decimal"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            class="w-full"
+            required
+          >
+          </p-inputnumber>
+        </div>
+
+        <!-- Length of Stay -->
+        <div class="field">
+          <label
+            for="lengthOfStay"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            Length of Stay
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Number of days the patient stayed in the hospital"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-inputnumber
+            id="lengthOfStay"
+            [(ngModel)]="formData.LengthOfStay"
+            name="lengthOfStay"
+            mode="decimal"
+            [showButtons]="true"
+            [min]="0"
+            class="w-full"
+            required
+          >
+          </p-inputnumber>
+        </div>
+
+        <!-- Cholesterol -->
+        <div class="field">
+          <label
+            for="cholesterol"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            Cholesterol
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Total cholesterol level in mg/dL (normal: <200 mg/dL)"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-inputnumber
+            id="cholesterol"
+            [(ngModel)]="formData.Cholesterol"
+            name="cholesterol"
+            mode="decimal"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            class="w-full"
+            required
+          >
+          </p-inputnumber>
+        </div>
+
+        <!-- Triglycerides -->
+        <div class="field">
+          <label
+            for="triglycerides"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            Triglycerides
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Triglyceride level in mg/dL (normal: <150 mg/dL)"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-inputnumber
+            id="triglycerides"
+            [(ngModel)]="formData.Triglycerides"
+            name="triglycerides"
+            mode="decimal"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            class="w-full"
+            required
+          >
+          </p-inputnumber>
+        </div>
+
+        <!-- HbA1c -->
+        <div class="field">
+          <label
+            for="hba1c"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            HbA1c
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Hemoglobin A1c percentage - measures average blood sugar over 2-3 months (normal: <5.7%)"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-inputnumber
+            id="hba1c"
+            [(ngModel)]="formData.HbA1c"
+            name="hba1c"
+            mode="decimal"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            class="w-full"
+            required
+          >
+          </p-inputnumber>
+        </div>
+
+        <!-- Smoking -->
+        <div class="field">
+          <label
+            for="smoking"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            Smoking
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Whether the patient is a current smoker (0=No, 1=Yes)"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-select
+            id="smoking"
+            [(ngModel)]="formData.Smoking"
+            name="smoking"
+            [options]="binaryOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select Option"
+            class="w-full"
+            required
+          >
+          </p-select>
+        </div>
+
+        <!-- Alcohol -->
+        <div class="field">
+          <label
+            for="alcohol"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            Alcohol
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Whether the patient regularly consumes alcohol (0=No, 1=Yes)"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-select
+            id="alcohol"
+            [(ngModel)]="formData.Alcohol"
+            name="alcohol"
+            [options]="binaryOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select Option"
+            class="w-full"
+            required
+          >
+          </p-select>
+        </div>
+
+        <!-- Physical Activity -->
+        <div class="field">
+          <label
+            for="physicalActivity"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            Physical Activity
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Physical activity level score (negative values indicate low activity, positive indicates high activity)"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-inputnumber
+            id="physicalActivity"
+            [(ngModel)]="formData.Physical_Activity"
+            name="physicalActivity"
+            mode="decimal"
+            [minFractionDigits]="1"
+            [maxFractionDigits]="1"
+            class="w-full"
+            required
+          >
+          </p-inputnumber>
+        </div>
+
+        <!-- Diet Score -->
+        <div class="field">
+          <label
+            for="dietScore"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            Diet Score
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Dietary quality score (higher values indicate better diet quality)"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-inputnumber
+            id="dietScore"
+            [(ngModel)]="formData.Diet_Score"
+            name="dietScore"
+            mode="decimal"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            class="w-full"
+            required
+          >
+          </p-inputnumber>
+        </div>
+
+        <!-- Family History -->
+        <div class="field">
+          <label
+            for="familyHistory"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            Family History
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Family history of relevant health conditions (0=No family history, 1=Positive family history)"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-select
+            id="familyHistory"
+            [(ngModel)]="formData.Family_History"
+            name="familyHistory"
+            [options]="binaryOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select Option"
+            class="w-full"
+            required
+          >
+          </p-select>
+        </div>
+
+        <!-- Stress Level -->
+        <div class="field">
+          <label
+            for="stressLevel"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            Stress Level
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Self-reported stress level on a scale (higher values indicate more stress)"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-inputnumber
+            id="stressLevel"
+            [(ngModel)]="formData.Stress_Level"
+            name="stressLevel"
+            mode="decimal"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            class="w-full"
+            required
+          >
+          </p-inputnumber>
+        </div>
+
+        <!-- Sleep Hours -->
+        <div class="field">
+          <label
+            for="sleepHours"
+            class="flex items-center justify-between text-sm font-medium text-gray-700 mb-1"
+          >
+            Sleep Hours
+            <i
+              class="pi pi-question-circle ml-1 text-gray-500 cursor-help"
+              pTooltip="Average hours of sleep per night (recommended: 7-9 hours for adults)"
+              tooltipPosition="top"
+            ></i>
+          </label>
+          <p-inputnumber
+            id="sleepHours"
+            [(ngModel)]="formData.Sleep_Hours"
+            name="sleepHours"
+            mode="decimal"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            class="w-full"
+            required
+          >
+          </p-inputnumber>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="flex items-center justify-center gap-5">
+        <p-button
+          type="submit"
+          [label]="isLoading ? 'Predicting...' : 'Submit Form'"
+          [icon]="isLoading ? 'pi pi-spin pi-spinner' : 'pi pi-check'"
+          [disabled]="!healthForm.valid || isLoading"
+        >
+        </p-button>
+        <p-button label="Retrain Model" icon="pi pi-upload" (click)="onUploadData()"> </p-button>
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="errorMessage" class="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+        <div class="flex items-center">
+          <i class="pi pi-exclamation-circle text-red-500 mr-2"></i>
+          <span class="text-red-700">{{ errorMessage }}</span>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
